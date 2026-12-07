@@ -2,7 +2,7 @@ const formatError = require('../lib/format-error');
 const { escape } = require('querystring')
 
 function autocomplete(author, text) {
-    if (text.length < 3) {
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,29}$/.test(text)) {
         return [];
     }
     const url = `https://lishogi.org/api/player/autocomplete?object=true&term=${escape(text)}`;
